@@ -3,6 +3,8 @@ import { formatNepalDateTime } from "@/lib/time";
 import type { Match } from "@/lib/types";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, MapPin } from "lucide-react";
+import { Badge } from "./ui/badge";
+import { CountdownTimer } from "./countdown-timer";
 
 export function TeamBadge({
   teamId,
@@ -42,14 +44,24 @@ export function TeamBadge({
 }
 
 export function MatchCard({ m }: { m: Match }) {
+  console.log(m);
+  const renderStatus =
+    m.status === "live" ? (
+      <span className="inline-flex items-center gap-1.5 bg-live/15 text-[10px] font-bold uppercase text-live px-2.5 py-1 rounded-full tracking-wider">
+        <span className="h-1.5 w-1.5 rounded-full bg-live animate-pulse" />
+        {m.status}
+      </span>
+    ) : (
+      <Badge className="bg-accent/20 text-accent hover:bg-accent/20 uppercase text-[10px] tracking-wider">
+        {m.status}
+      </Badge>
+    );
+
   return (
     <div className="card-elevated overflow-hidden hover:border-primary/50 transition-all hover:shadow-glow">
       <div className="flex items-center justify-between border-b border-border/60 bg-surface/50 px-4 py-2 text-xs text-muted-foreground">
         <span>{`Match ${m.matchNumber} · ${m.stage}`}</span>
-        <span className="inline-flex items-center gap-1.5 bg-live/15 text-[10px] font-bold uppercase text-live px-2.5 py-1 rounded-full tracking-wider">
-          <span className="h-1.5 w-1.5 rounded-full bg-live animate-pulse" />
-          Live
-        </span>
+        {renderStatus}
       </div>
       <div className="p-5">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
@@ -68,12 +80,21 @@ export function MatchCard({ m }: { m: Match }) {
             {formatNepalDateTime(m.startTime)}
           </div>
         </div>
+
+        {m.status === "upcoming" && (
+          <div className="p-3 mt-4 bg-background/60 rounded-lg border border-border/60">
+            <div className="mb-4 uppercase text-muted-foreground tracking-widest text-[10px]">
+              Predictions closes in
+            </div>
+            <CountdownTimer targertIso={m.startTime}  />
+          </div>
+        )}
         <div className="flex mt-5 items-center justify-between">
           <Link
             to="/matches"
             className="inline-flex items-center font-semibold gap-1 text-sm text-primary hover:text-primary/80"
           >
-            View Match
+            {m.status === "upcoming" ? "Predict now" : "View Match"}
             <ChevronRight className="h-4 w-4" />
           </Link>
         </div>
