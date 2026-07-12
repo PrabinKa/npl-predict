@@ -6,7 +6,7 @@ interface Props {
   compact?: boolean;
 }
 
-export function CountdownTimer({ targertIso, compact }: Props) {
+export function CountdownTimer({ targertIso }: Props) {
   const [countdown, setCountdown] = useState(() =>
     toCountdown(msUntil(targertIso)),
   );

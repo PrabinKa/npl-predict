@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
-import { Award, ChevronRight, Flame, Target, Zap } from "lucide-react";
+import { Award, ChevronRight, Flame, Target, Trophy, Zap } from "lucide-react";
 import { CountdownTimer, MatchCard, TeamBadge } from "@/components";
 import { LEADERBOARD, MATCHES } from "@/lib/mock-data";
 import { formatNepalDateTime } from "@/lib/time";
@@ -201,13 +201,89 @@ export const HomePage = () => {
                 <div className="text-4xl font-bold text-muted-foreground font-display">{`#${top.rank}`}</div>
               </div>
               <div className="mt-4">
-                <div className="text-gradient-primary text-3xl tabular-nums font-bold" >{top.points.toLocaleString()}</div>
+                <div className="text-gradient-primary text-3xl tabular-nums font-bold">
+                  {top.points.toLocaleString()}
+                </div>
                 <div className="text-xs uppercase tracking-widest text-muted-foreground">
                   Points
                 </div>
               </div>
             </div>
           ))}
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <div className="text-center">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            How it works
+          </h2>
+          <p className="text-sm text-muted-foreground mt-2">
+            Three steps. No money. All bragging rights.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-5 mt-6">
+          {[
+            {
+              n: "01",
+              icon: Target,
+              title: "Predict",
+              body: "Pick winner, toss, total score, fours & sixes for every upcoming match.",
+            },
+            {
+              n: "02",
+              icon: Zap,
+              title: "Lock in",
+              body: "Predictions auto-lock at match start (NPT). Edit as many times as you like before then.",
+            },
+            {
+              n: "03",
+              icon: Trophy,
+              title: "Rank up",
+              body: "Earn points based on accuracy. Build streaks, unlock badges, top the board.",
+            },
+          ].map((work) => (
+            <div key={work.n} className="card-elevated p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <div className="text-xs text-muted-foreground font-bold">
+                  {work.n}
+                </div>
+                <work.icon className="h-5 w-5 text-primary" />
+              </div>
+              <h3 className="font-semibold text-xl font-display">
+                {work.title}
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground">{work.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fc]">
+          <div className="card-elevated relative overflow-hidden p-8 sm:p-10">
+            <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-transparent to-accent/20" />
+            <div className="relative">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold">
+                Ready to call the season?
+              </h3>
+              <p className="text-sm text-muted-foreground mt-2 max-w-xl">
+                Sign up in seconds with your Nepal mobile number. Your
+                predictions, points and streak sync across every device.
+              </p>
+            </div>
+            <div className="mt-5 flex gap-3 flex-wrap">
+              <Button
+                asChild
+                size="lg"
+                className="bg-primary hover:bg-primary/80"
+              >
+                <Link to="/signup">Create free account</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/rules">See scoring rules</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="grid" />
         </div>
       </section>
     </>
