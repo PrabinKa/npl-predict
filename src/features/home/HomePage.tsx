@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Award, ChevronRight, Flame, Target, Trophy, Zap } from "lucide-react";
-import { CountdownTimer, MatchCard, TeamBadge } from "@/components";
+import { AppShell, CountdownTimer, MatchCard, TeamBadge } from "@/components";
 import { LEADERBOARD, MATCHES } from "@/lib/mock-data";
 import { formatNepalDateTime } from "@/lib/time";
 
@@ -17,7 +17,7 @@ export const HomePage = () => {
   const topThree = LEADERBOARD.slice(0, 3);
 
   return (
-    <>
+    <AppShell>
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-24">
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
@@ -286,6 +286,6 @@ export const HomePage = () => {
           <div className="grid" />
         </div>
       </section>
-    </>
+    </AppShell>
   );
 };
