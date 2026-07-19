@@ -1,3 +1,9 @@
+import { AppShell } from "@/components";
+
 export const RulesPage = () => {
-  return <div></div>;
+  return (
+    <AppShell>
+      <div>Rules</div>
+    </AppShell>
+  );
 };

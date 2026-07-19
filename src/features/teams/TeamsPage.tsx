@@ -1,3 +1,9 @@
+import { AppShell } from "@/components";
+
 export const TeamsPage = () => {
-  return <div></div>;
+  return (
+    <AppShell>
+      <div>Teams</div>
+    </AppShell>
+  );
 };

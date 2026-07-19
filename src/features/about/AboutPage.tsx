@@ -1,3 +1,9 @@
+import { AppShell } from "@/components";
+
 export const AboutPage = () => {
-  return <div></div>;
+  return (
+    <AppShell>
+      <div>About</div>
+    </AppShell>
+  );
 };

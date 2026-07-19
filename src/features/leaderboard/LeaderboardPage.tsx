@@ -1,3 +1,9 @@
+import { AppShell } from "@/components";
+
 export const LeaderboardPage = () => {
-  return <div>LeaderboardPage</div>;
+  return (
+    <AppShell>
+      <div>Leaderboard</div>
+    </AppShell>
+  );
 };

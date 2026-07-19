@@ -1,3 +1,9 @@
+import { AppShell } from "@/components";
+
 export const MatchesPage = () => {
-  return <div></div>;
+  return (
+    <AppShell>
+      <div>Matches</div>
+    </AppShell>
+  );
 };

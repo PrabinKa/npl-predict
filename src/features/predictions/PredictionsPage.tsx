@@ -1,3 +1,9 @@
+import { AppShell } from "@/components";
+
 export const PredictionsPage = () => {
-  return <div></div>;
+  return (
+    <AppShell>
+      <div>Predictions</div>
+    </AppShell>
+  );
 };
